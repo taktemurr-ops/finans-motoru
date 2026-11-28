@@ -841,7 +841,7 @@ class _MiniPosState extends BookState<MiniPosTool> {
           ),
         ),
         if (_p.isEmpty) emptyNote(t),
-        for (final p in [..._p]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase())))
+        for (final p in [..._p]..sort((a, b) => compareText(a.name, b.name, t.lang)))
           Card(
             child: ListTile(
               leading: Icon(p.isLow ? Icons.warning_amber_rounded : Icons.inventory_2_rounded,

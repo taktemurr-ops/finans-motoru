@@ -15,8 +15,9 @@ const Set<String> _dotLangs = {'en', 'he', 'ja', 'ko', 'zh', 'hi', 'bn', 'th', '
 /// 2 basamaklı, binlik ayraçlı tutar. [sym] boşsa simge yazılmaz.
 String fmtMoney(double v, String lang, [String sym = '']) {
   final dot = _dotLangs.contains(lang);
-  final neg = v < 0;
   final s = v.abs().toStringAsFixed(2);
+  // −0,004 gibi değerler "-0,00" yazılmasın.
+  final neg = v < 0 && s != '0.00';
   final parts = s.split('.');
   final digits = parts[0];
   final b = StringBuffer();

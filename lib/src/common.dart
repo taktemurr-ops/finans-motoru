@@ -6,6 +6,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:studio_core/app/studio_ui.dart';
 import 'package:studio_core/apps/apps.dart';
 
@@ -238,6 +239,13 @@ Future<void> exportCsv(BuildContext context, ToolContext t, String name, String 
   messenger?.showSnackBar(SnackBar(
     content: Text(path == null ? L(t, 'csv_copied') : '${L(t, 'csv_copied')}\n${L(t, 'csv_saved')} $path'),
   ));
+  // Uygulama klasörü Android'de kullanıcıya görünmez: dosya paylaşım
+  // sayfasıyla Dosyalar/Drive/e-postaya gönderilebilsin.
+  if (path != null) {
+    try {
+      await SharePlus.instance.share(ShareParams(files: [XFile(path, mimeType: 'text/csv')], subject: name));
+    } catch (_) {}
+  }
 }
 
 /// Silme onayı.

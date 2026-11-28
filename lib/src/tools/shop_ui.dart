@@ -559,7 +559,7 @@ class _BasketState extends BookState<BasketTool> {
     ));
   }
 
-  String _pct(double? v) => v == null ? '—' : '${v >= 0 ? '+' : ''}${fmtPct(v)}';
+  String _pct(double? v) => v == null ? '—' : '${v >= 0 ? '+' : ''}${fmtPct(v, t.lang)}';
 
   @override
   Widget build(BuildContext context) {

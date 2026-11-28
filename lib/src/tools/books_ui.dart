@@ -238,7 +238,7 @@ class _BudgetState extends BookState<BudgetTool> {
       ),
       AppButton(label: L(t, 'add'), icon: Icons.add_rounded, onPressed: () => _editEntry()),
       for (final w in warn)
-        AppInfoCard('${L(t, w.$2 >= 1 ? 'over_budget' : 'near_limit')}: ${w.$1} (${fmtPct(w.$2 * 100)})',
+        AppInfoCard('${L(t, w.$2 >= 1 ? 'over_budget' : 'near_limit')}: ${w.$1} (${fmtPct(w.$2 * 100, t.lang)})',
             icon: Icons.warning_amber_rounded),
       if (cats.isNotEmpty) ...[
         AppHeading(L(t, 'by_category'), icon: Icons.pie_chart_rounded),
@@ -559,7 +559,7 @@ class _GoalState extends BookState<GoalTool> {
                 Icon(g.reached ? Icons.emoji_events_rounded : Icons.savings_rounded, color: Colors.amberAccent),
                 const SizedBox(width: 8),
                 Expanded(child: Text(g.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-                Text(fmtPct(g.progress * 100), style: const TextStyle(fontWeight: FontWeight.w800)),
+                Text(fmtPct(g.progress * 100, t.lang), style: const TextStyle(fontWeight: FontWeight.w800)),
               ]),
               const SizedBox(height: 6),
               LinearProgressIndicator(value: g.progress, minHeight: 8, borderRadius: BorderRadius.circular(4)),

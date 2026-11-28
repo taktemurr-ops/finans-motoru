@@ -282,7 +282,7 @@ class _DiscountState extends CalcState<DiscountTool> {
         child: Column(children: [
           line(L(t, 'result'), m(after), big: true),
           line(L(t, 'saved'), m(p - after)),
-          if (p > 0) line(L(t, 'discount'), fmtPct((1 - after / p) * 100)),
+          if (p > 0) line(L(t, 'discount'), fmtPct((1 - after / p) * 100, t.lang)),
         ]),
       ),
     ];
@@ -443,7 +443,7 @@ class _InstallmentState extends CalcState<InstallmentTool> {
           child: Column(children: [
             line(L(t, 'inst_total'), m(total), big: true),
             line(L(t, 'diff'), m(total - cash)),
-            line(L(t, 'effective_rate'), fmtPct(irr * 100)),
+            line(L(t, 'effective_rate'), fmtPct(irr * 100, t.lang)),
             line(L(t, 'pv_inst'), m(pv)),
           ]),
         ),
@@ -551,7 +551,7 @@ class _RentState extends CalcState<RentTool> {
           Pick<String>(
             label: L(t, 'renew_month'),
             values: months,
-            text: (k) => '${label(k)} · ${fmtPct(kRentCaps[k]!)}',
+            text: (k) => '${label(k)} · ${fmtPct(kRentCaps[k]!, t.lang)}',
             value: months.contains(sel) ? sel : months.last,
             onChanged: (k) => setState(() => put('month', k)),
           ),
@@ -568,7 +568,7 @@ class _RentState extends CalcState<RentTool> {
         child: Column(children: [
           line(L(t, 'new_rent'), m(newRent(rent, pct), '₺'), big: true),
           line(L(t, 'increase'), m(newRent(rent, pct) - rent, '₺')),
-          line(L(t, 'cpi_avg'), fmtPct(pct)),
+          line(L(t, 'cpi_avg'), fmtPct(pct, t.lang)),
         ]),
       ),
       AppInfoCard(L(t, 'rent_note'), icon: Icons.gavel_rounded),
@@ -632,13 +632,13 @@ class _InflationState extends CalcState<InflationTool> {
       AppPanel(
         child: Column(children: [
           line(L(t, 'equiv'), m(amount * f, '₺'), big: true),
-          line(L(t, 'cum_infl'), fmtPct((f - 1) * 100)),
+          line(L(t, 'cum_infl'), fmtPct((f - 1) * 100, t.lang)),
         ]),
       ),
       AppHeading(L(t, 'cpi_table'), icon: Icons.table_chart_rounded),
       AppPanel(
         child: Column(children: [
-          for (final y in kCpiAnnual.keys.toList().reversed) line('$y', fmtPct(kCpiAnnual[y]!)),
+          for (final y in kCpiAnnual.keys.toList().reversed) line('$y', fmtPct(kCpiAnnual[y]!, t.lang)),
         ]),
       ),
       AppInfoCard(L(t, 'infl_note')),
@@ -728,8 +728,8 @@ class _IncomeTaxState extends CalcState<IncomeTaxTool> {
         child: Column(children: [
           line(L(t, 'income_tax'), m(tax, '₺'), big: true),
           line(L(t, 'after_tax'), m(income - tax, '₺')),
-          if (income > 0) line(L(t, 'avg_rate'), fmtPct(tax / income * 100)),
-          line(L(t, 'marginal'), fmtPct(tariff.marginal(income) * 100)),
+          if (income > 0) line(L(t, 'avg_rate'), fmtPct(tax / income * 100, t.lang)),
+          line(L(t, 'marginal'), fmtPct(tariff.marginal(income) * 100, t.lang)),
         ]),
       ),
       AppHeading(L(t, 'tariff'), icon: Icons.stairs_rounded),
@@ -740,7 +740,7 @@ class _IncomeTaxState extends CalcState<IncomeTaxTool> {
               i < tariff.limits.length
                   ? '${i == 0 ? '0' : m(tariff.limits[i - 1])} – ${m(tariff.limits[i])}'
                   : '> ${m(tariff.limits.last)}',
-              fmtPct(tariff.rates[i] * 100),
+              fmtPct(tariff.rates[i] * 100, t.lang),
             ),
           Align(
             alignment: AlignmentDirectional.centerEnd,

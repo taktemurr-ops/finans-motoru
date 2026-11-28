@@ -34,7 +34,12 @@ String fmtMoney(double v, String lang, [String sym = '']) {
 String fmtCents(int cents, String lang, [String sym = '']) => fmtMoney(cents / 100, lang, sym);
 
 /// Yüzde gösterimi (iki basamak).
-String fmtPct(double v) => '%${v.toStringAsFixed(2)}';
+String fmtPct(double v, [String lang = 'tr']) {
+  final n = v.toStringAsFixed(2);
+  if (lang == 'tr' || lang == 'az') return '%${n.replaceAll('.', ',')}';
+  if (_dotLangs.contains(lang)) return '$n%';
+  return '${n.replaceAll('.', ',')} %';
+}
 
 /// Dile göre önerilen para simgesi (kullanıcı değiştirebilir).
 String defaultCurrency(String lang) => const {

@@ -133,7 +133,7 @@ class _MortgageState extends CalcState<MortgageTool> {
           child: Column(children: [
             line(L(t, 'payment'), m(res.payment), big: true),
             line(L(t, 'loan_amount'), m(principal)),
-            line(L(t, 'ltv'), '${(price <= 0 ? 0.0 : principal / price * 100).toStringAsFixed(1)} %'),
+            line(L(t, 'ltv'), '${(price <= 0 ? 0.0 : principal / price * 100).toStringAsFixed(1).dec} %'),
             line(L(t, 'total_interest'), m(res.interest)),
             line(L(t, 'total_payment'), m(res.total)),
             if (fee > 0) line(L(t, 'fees'), m(fee)),
@@ -142,7 +142,7 @@ class _MortgageState extends CalcState<MortgageTool> {
               line(L(t, 'payoff_in'), '${res.months ~/ 12} ${L(t, 'years')} ${res.months % 12} ${L(t, 'months')}'),
               line(L(t, 'interest_saved'), m(res.interestSaved)),
             ],
-            if (income != null && income > 0) line(L(t, 'payment_to_income'), '${(res.payment / income * 100).toStringAsFixed(1)} %'),
+            if (income != null && income > 0) line(L(t, 'payment_to_income'), '${(res.payment / income * 100).toStringAsFixed(1).dec} %'),
           ]),
         ),
         if (yearly.length > 1) ...[
@@ -412,7 +412,7 @@ class _NetWorthState extends BookState<NetWorthTool> {
           line(L(t, 'net_worth'), mc(net), big: true),
           line(L(t, 'assets'), mc(a)),
           line(L(t, 'liabilities'), mc(l)),
-          if (a > 0) line(L(t, 'debt_ratio'), '${(l / a * 100).toStringAsFixed(1)} %'),
+          if (a > 0) line(L(t, 'debt_ratio'), '${(l / a * 100).toStringAsFixed(1).dec} %'),
           if (prevNet != null)
             line(L(t, 'vs_last_month'), '${net >= prevNet ? '+' : '−'}${mc((net - prevNet).abs())}'),
         ]),

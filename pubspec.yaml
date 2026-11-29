@@ -13,7 +13,7 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: c5a63e562ea8c7f2d0bc5039f9c607c0cef851f7
+      ref: fdcc42fdd4862af7ffa0715e5e192df7cd6828ab
   flutter_local_notifications: ">=19.0.0 <20.0.0"
   path_provider: ^2.1.4
   share_plus: ">=11.0.0 <13.0.0"

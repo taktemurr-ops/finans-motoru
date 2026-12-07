@@ -205,7 +205,7 @@ class _GrowthState extends CalcState<GrowthTool> {
           field('rate', L(t, 'rate_year'), '40', suffix: '%'),
           Choice<bool>(
             values: const [true, false],
-            labels: [L(t, 'years'), L(t, 'months')],
+            labels: [Lcap(t, 'years'), Lcap(t, 'months')],
             selected: yearsMode,
             onChanged: (b) => setState(() => put('years', b)),
           ),
